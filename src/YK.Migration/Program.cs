@@ -14,7 +14,7 @@ public class Program
     {
         var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__Default")
             ?? GetArg(args, "--connection-string")
-            ?? "Host=localhost;Port=5432;Database=yk_languagelearn;Username=yk_user;Password=ChangeMe_StrongPassword!";
+            ?? "Host=localhost;Port=5432;Database=yk_languagelearn;Username=yk_01;Password=P@ssw0rd";
 
         var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")
             ?? GetArg(args, "--environment")

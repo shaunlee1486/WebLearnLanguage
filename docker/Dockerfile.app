@@ -2,7 +2,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY ["YK.LanguageLearn.sln", "./"]
+COPY ["YK.LanguageLearn.slnx", "./"]
 COPY ["src/YK.Domain/YK.Domain.csproj",             "src/YK.Domain/"]
 COPY ["src/YK.SharedKernel/YK.SharedKernel.csproj", "src/YK.SharedKernel/"]
 COPY ["src/YK.Application/YK.Application.csproj",   "src/YK.Application/"]

@@ -6,7 +6,6 @@
 **/wwwroot/uploads/*
 !**/wwwroot/uploads/.gitkeep
 **/*.user
-.env
 .git/
 .gitignore
 **/TestResults/
