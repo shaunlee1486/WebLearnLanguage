@@ -1,0 +1,23 @@
+@page "/tests"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Bài kiểm tra — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Tạo bài kiểm tra ngẫu nhiên và xem lịch sử điểm số." />
+</HeadContent>
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+    <div>
+        <div class="yk-page-title">📝 Bài kiểm tra</div>
+        <p class="yk-page-subtitle">Kiểm tra kiến thức ngôn ngữ của bạn.</p>
+    </div>
+    <a href="/tests/create" id="btn-create-test" class="yk-btn yk-btn-primary">➕ Tạo bài kiểm tra</a>
+</div>
+
+<div class="yk-card">
+    <div class="yk-flex-center" style="height:200px; color:var(--clr-text-muted);">
+        Chưa có bài kiểm tra nào. Hãy tạo bài kiểm tra đầu tiên!
+    </div>
+</div>

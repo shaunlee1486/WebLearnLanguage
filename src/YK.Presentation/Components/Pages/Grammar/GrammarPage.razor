@@ -1,0 +1,23 @@
+@page "/grammar"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Ngữ pháp — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Học và ôn luyện ngữ pháp ngoại ngữ." />
+</HeadContent>
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+    <div>
+        <div class="yk-page-title">📖 Ngữ pháp</div>
+        <p class="yk-page-subtitle">Quản lý chủ đề ngữ pháp và luyện tập.</p>
+    </div>
+    <button id="btn-add-grammar" class="yk-btn yk-btn-primary">➕ Thêm chủ đề</button>
+</div>
+
+<div class="yk-card">
+    <div class="yk-flex-center" style="height:200px; color:var(--clr-text-muted);">
+        Chưa có chủ đề ngữ pháp nào. Thêm chủ đề đầu tiên của bạn!
+    </div>
+</div>

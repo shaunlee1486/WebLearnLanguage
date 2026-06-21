@@ -1,0 +1,81 @@
+@page "/words"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+@using YK.Application.Words.Queries
+
+<PageTitle>Danh sách từ vựng — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Xem và tìm kiếm danh sách từ vựng đã học." />
+</HeadContent>
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+    <div>
+        <div class="yk-page-title">📚 Danh sách từ vựng</div>
+        <p class="yk-page-subtitle">Tất cả từ vựng bạn đã thêm.</p>
+    </div>
+    <a href="/words/create" id="btn-add-word" class="yk-btn yk-btn-primary">➕ Thêm từ mới</a>
+</div>
+
+<div class="yk-card" style="margin-bottom:20px;">
+    <div style="display:flex; gap:12px; align-items:center;">
+        <input id="search-words" type="search" class="yk-input" style="max-width:360px;"
+               placeholder="🔍 Tìm kiếm từ vựng hoặc nghĩa..." @bind="_searchTerm" @bind:event="oninput" />
+    </div>
+</div>
+
+<div class="yk-card">
+    @if (_loading)
+    {
+        <div class="yk-spinner"></div>
+    }
+    else
+    {
+        <table class="yk-table">
+            <thead>
+                <tr>
+                    <th>Từ vựng</th>
+                    <th>IPA</th>
+                    <th>Nghĩa</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!_words.Any())
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding:40px; color:var(--clr-text-muted);">
+                            Chưa có từ nào. <a href="/words/create">Thêm từ mới</a> để bắt đầu.
+                        </td>
+                    </tr>
+                }
+                @foreach (var word in _words)
+                {
+                    <tr>
+                        <td class="yk-fw-bold">@word.Text</td>
+                        <td class="yk-text-muted yk-text-sm" style="font-style:italic;">@word.Ipa</td>
+                        <td>
+                            @foreach (var m in word.Meanings.Take(2))
+                            {
+                                <div class="yk-text-sm">@m.MeaningVi</div>
+                            }
+                        </td>
+                        <td>
+                            <span class="yk-badge yk-badge-muted">Chưa học</span>
+                        </td>
+                        <td>
+                            <a href="/words/@word.Id" class="yk-btn yk-btn-sm yk-btn-outline">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private bool _loading = false;
+    private string _searchTerm = string.Empty;
+    private List<WordDto> _words = [];
+}

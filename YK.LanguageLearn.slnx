@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YK.Application/YK.Application.csproj" />
+    <Project Path="src/YK.Domain/YK.Domain.csproj" />
+    <Project Path="src/YK.Infrastructure/YK.Infrastructure.csproj" />
+    <Project Path="src/YK.Migration/YK.Migration.csproj" />
+    <Project Path="src/YK.Presentation/YK.Presentation.csproj" />
+    <Project Path="src/YK.SharedKernel/YK.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YK.Application.Tests/YK.Application.Tests.csproj" />
+    <Project Path="tests/YK.Domain.Tests/YK.Domain.Tests.csproj" />
+    <Project Path="tests/YK.Infrastructure.Tests/YK.Infrastructure.Tests.csproj" />
+    <Project Path="tests/YK.Presentation.Tests/YK.Presentation.Tests.csproj" />
+  </Folder>
+</Solution>

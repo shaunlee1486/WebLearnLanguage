@@ -1,0 +1,59 @@
+@page "/"
+@page "/dashboard"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+@inject IMediator Mediator
+
+<PageTitle>Bảng điều khiển — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Xem tổng quan tiến trình học ngôn ngữ: từ vựng, ngữ pháp, điểm kiểm tra." />
+</HeadContent>
+
+<div class="yk-page-title">📊 Bảng điều khiển</div>
+<p class="yk-page-subtitle">Xem tổng quan tiến trình học tập của bạn.</p>
+
+<div class="yk-stat-grid">
+    <div class="yk-stat-card">
+        <span class="yk-stat-label">Chưa học</span>
+        <span class="yk-stat-value" style="color:var(--clr-text-muted)">—</span>
+        <span class="yk-stat-sub">từ mới chờ học</span>
+    </div>
+    <div class="yk-stat-card">
+        <span class="yk-stat-label">Đang học</span>
+        <span class="yk-stat-value" style="color:var(--clr-warning)">—</span>
+        <span class="yk-stat-sub">từ đang ôn luyện</span>
+    </div>
+    <div class="yk-stat-card">
+        <span class="yk-stat-label">Đã học</span>
+        <span class="yk-stat-value" style="color:var(--clr-primary-h)">—</span>
+        <span class="yk-stat-sub">từ đã nắm vững</span>
+    </div>
+    <div class="yk-stat-card">
+        <span class="yk-stat-label">Đã thuộc</span>
+        <span class="yk-stat-value" style="color:var(--clr-success)">—</span>
+        <span class="yk-stat-sub">từ đã thuộc lòng</span>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div class="yk-card">
+        <div class="yk-card-title">📈 Thời gian học — 7 ngày gần nhất</div>
+        <div class="yk-flex-center" style="height:200px; color:var(--clr-text-muted); font-size:0.9rem;">
+            Biểu đồ sẽ hiển thị khi có dữ liệu
+        </div>
+    </div>
+    <div class="yk-card">
+        <div class="yk-card-title">🥧 Phân bố trạng thái từ vựng</div>
+        <div class="yk-flex-center" style="height:200px; color:var(--clr-text-muted); font-size:0.9rem;">
+            Biểu đồ sẽ hiển thị khi có dữ liệu
+        </div>
+    </div>
+</div>
+
+<div class="yk-card" style="margin-top:20px;">
+    <div class="yk-card-title">📊 Lịch sử điểm kiểm tra</div>
+    <div class="yk-flex-center" style="height:160px; color:var(--clr-text-muted); font-size:0.9rem;">
+        Biểu đồ sẽ hiển thị khi có dữ liệu
+    </div>
+</div>

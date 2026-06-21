@@ -1,0 +1,90 @@
+@using Microsoft.AspNetCore.Components.Routing
+
+<div class="yk-sidebar">
+    <div class="yk-sidebar-brand">
+        <span class="yk-brand-icon">🌐</span>
+        <span class="yk-brand-name">YK LearnLang</span>
+    </div>
+
+    <nav class="yk-nav">
+        <NavLink class="yk-nav-item" href="/dashboard" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">📊</span>
+            <span class="yk-nav-label">Bảng điều khiển</span>
+        </NavLink>
+
+        <div class="yk-nav-section-label">TỪ VỰNG</div>
+
+        <NavLink class="yk-nav-item" href="/words/create" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">➕</span>
+            <span class="yk-nav-label">Thêm từ mới</span>
+        </NavLink>
+
+        <NavLink class="yk-nav-item" href="/words" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">📚</span>
+            <span class="yk-nav-label">Danh sách từ</span>
+        </NavLink>
+
+        <NavLink class="yk-nav-item" href="/review" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">🔄</span>
+            <span class="yk-nav-label">Ôn tập</span>
+        </NavLink>
+
+        <div class="yk-nav-section-label">NGỮ PHÁP</div>
+
+        <NavLink class="yk-nav-item" href="/grammar" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">📖</span>
+            <span class="yk-nav-label">Ngữ pháp</span>
+        </NavLink>
+
+        <NavLink class="yk-nav-item" href="/sentence-structures" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">🔤</span>
+            <span class="yk-nav-label">Cấu trúc câu</span>
+        </NavLink>
+
+        <div class="yk-nav-section-label">KIỂM TRA</div>
+
+        <NavLink class="yk-nav-item" href="/tests" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">📝</span>
+            <span class="yk-nav-label">Bài kiểm tra</span>
+        </NavLink>
+
+        <NavLink class="yk-nav-item" href="/radicals" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">🈶</span>
+            <span class="yk-nav-label">Bộ thủ</span>
+        </NavLink>
+
+        <div class="yk-nav-section-label">TÀI KHOẢN</div>
+
+        <NavLink class="yk-nav-item" href="/settings" Match="NavLinkMatch.Prefix">
+            <span class="yk-nav-icon">⚙️</span>
+            <span class="yk-nav-label">Cài đặt</span>
+        </NavLink>
+
+        <AuthorizeView>
+            <Authorized>
+                <NavLink class="yk-nav-item" href="Account/Manage" Match="NavLinkMatch.Prefix">
+                    <span class="yk-nav-icon">👤</span>
+                    <span class="yk-nav-label">Hồ sơ</span>
+                </NavLink>
+                <form action="Account/Logout" method="post">
+                    <AntiforgeryToken />
+                    <input type="hidden" name="ReturnUrl" value="/" />
+                    <button type="submit" class="yk-nav-item yk-nav-logout">
+                        <span class="yk-nav-icon">🚪</span>
+                        <span class="yk-nav-label">Đăng xuất</span>
+                    </button>
+                </form>
+            </Authorized>
+            <NotAuthorized>
+                <NavLink class="yk-nav-item" href="Account/Login">
+                    <span class="yk-nav-icon">🔑</span>
+                    <span class="yk-nav-label">Đăng nhập</span>
+                </NavLink>
+                <NavLink class="yk-nav-item" href="Account/Register">
+                    <span class="yk-nav-icon">📋</span>
+                    <span class="yk-nav-label">Đăng ký</span>
+                </NavLink>
+            </NotAuthorized>
+        </AuthorizeView>
+    </nav>
+</div>

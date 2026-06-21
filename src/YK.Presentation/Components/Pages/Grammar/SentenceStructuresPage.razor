@@ -1,0 +1,23 @@
+@page "/sentence-structures"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Cấu trúc câu — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Học cấu trúc câu và mẫu câu ngoại ngữ." />
+</HeadContent>
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+    <div>
+        <div class="yk-page-title">🔤 Cấu trúc câu</div>
+        <p class="yk-page-subtitle">Luyện tập các mẫu câu và cấu trúc ngữ pháp.</p>
+    </div>
+    <button id="btn-add-structure" class="yk-btn yk-btn-primary">➕ Thêm cấu trúc</button>
+</div>
+
+<div class="yk-card">
+    <div class="yk-flex-center" style="height:200px; color:var(--clr-text-muted);">
+        Chưa có cấu trúc câu nào. Thêm cấu trúc đầu tiên của bạn!
+    </div>
+</div>

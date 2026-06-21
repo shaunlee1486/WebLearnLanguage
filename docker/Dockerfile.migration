@@ -1,0 +1,20 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY ["src/YK.Migration/YK.Migration.csproj",       "src/YK.Migration/"]
+COPY ["src/YK.SharedKernel/YK.SharedKernel.csproj", "src/YK.SharedKernel/"]
+
+RUN dotnet restore "src/YK.Migration/YK.Migration.csproj"
+
+COPY . .
+WORKDIR /src/src/YK.Migration
+RUN dotnet publish -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+WORKDIR /app
+
+COPY --from=build /app/publish .
+# Copy SQL scripts into the image so they're available at runtime
+COPY src/YK.Migration/db ./db
+
+ENTRYPOINT ["dotnet", "YK.Migration.dll"]

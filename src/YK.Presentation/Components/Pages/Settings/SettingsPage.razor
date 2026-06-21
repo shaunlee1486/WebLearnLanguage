@@ -1,0 +1,41 @@
+@page "/settings"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Cài đặt — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Cài đặt tài khoản, ngôn ngữ đang học và cấu hình kiểm tra mặc định." />
+</HeadContent>
+
+<div class="yk-page-title">⚙️ Cài đặt</div>
+<p class="yk-page-subtitle">Tùy chỉnh trải nghiệm học của bạn.</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:800px;">
+    <div class="yk-card">
+        <div class="yk-card-title">🌐 Ngôn ngữ đang học</div>
+        <div class="yk-form-group">
+            <label class="yk-label" for="language-select">Chọn ngôn ngữ</label>
+            <select id="language-select" class="yk-select">
+                <option value="">-- Chọn ngôn ngữ --</option>
+                <option value="en">🇬🇧 Tiếng Anh</option>
+                <option value="zh">🇨🇳 Tiếng Trung</option>
+                <option value="ja">🇯🇵 Tiếng Nhật</option>
+            </select>
+        </div>
+        <button class="yk-btn yk-btn-primary">Lưu</button>
+    </div>
+
+    <div class="yk-card">
+        <div class="yk-card-title">📝 Cài đặt kiểm tra</div>
+        <div class="yk-form-group">
+            <label class="yk-label" for="default-question-count">Số câu hỏi mặc định</label>
+            <input id="default-question-count" type="number" class="yk-input" value="15" min="5" max="50" />
+        </div>
+        <div class="yk-form-group">
+            <label class="yk-label" for="default-duration">Thời gian mặc định (giây)</label>
+            <input id="default-duration" type="number" class="yk-input" value="300" min="60" max="3600" />
+        </div>
+        <button class="yk-btn yk-btn-primary">Lưu</button>
+    </div>
+</div>

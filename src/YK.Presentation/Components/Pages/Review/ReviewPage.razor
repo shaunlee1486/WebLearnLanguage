@@ -1,0 +1,100 @@
+@page "/review"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Ôn tập — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Ôn tập từ vựng với Thẻ ghi nhớ, Trắc nghiệm hoặc Nhập đáp án." />
+</HeadContent>
+
+<div class="yk-page-title">🔄 Ôn tập</div>
+<p class="yk-page-subtitle">Chọn chế độ ôn tập phù hợp với bạn.</p>
+
+@if (!_sessionStarted)
+{
+    <div class="yk-card" style="max-width:500px;">
+        <div class="yk-card-title">⚙️ Cấu hình phiên ôn tập</div>
+
+        <div class="yk-form-group">
+            <label class="yk-label" for="review-count">Số từ ôn tập</label>
+            <input id="review-count" type="number" class="yk-input" @bind="_wordCount" min="1" max="50" />
+        </div>
+
+        <div class="yk-form-group">
+            <label class="yk-label">Chế độ ôn tập</label>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="radio" name="review-mode" id="mode-flashcard"
+                           value="0" @onchange="() => _mode = 0" checked="@(_mode == 0)" />
+                    <span>🃏 Thẻ ghi nhớ (Flashcard)</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="radio" name="review-mode" id="mode-quiz"
+                           value="1" @onchange="() => _mode = 1" checked="@(_mode == 1)" />
+                    <span>❓ Trắc nghiệm (Quiz)</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="radio" name="review-mode" id="mode-type"
+                           value="2" @onchange="() => _mode = 2" checked="@(_mode == 2)" />
+                    <span>⌨️ Nhập đáp án</span>
+                </label>
+            </div>
+        </div>
+
+        <button id="btn-start-review" class="yk-btn yk-btn-primary yk-btn-lg yk-w-full" @onclick="StartSession">
+            🚀 Bắt đầu ôn tập
+        </button>
+    </div>
+}
+else
+{
+    <!-- Flashcard Demo -->
+    <div style="max-width:600px; margin:0 auto;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <span class="yk-text-muted yk-text-sm">Từ @(_currentIndex + 1) / @_wordCount</span>
+            <div class="yk-progress-bar" style="width:60%;">
+                <div class="yk-progress-fill"
+                     style="width:@((_currentIndex + 1) * 100 / _wordCount)%"></div>
+            </div>
+            <button class="yk-btn yk-btn-sm yk-btn-outline" @onclick="EndSession">Kết thúc</button>
+        </div>
+
+        <div class="yk-flashcard-container" @onclick="FlipCard">
+            <div class="yk-flashcard @(_isFlipped ? "flipped" : "")">
+                <div class="yk-flashcard-front">
+                    <div class="yk-flashcard-word">example</div>
+                    <div class="yk-flashcard-ipa">/ɪɡˈzæmpl/</div>
+                    <div class="yk-text-muted yk-text-sm" style="margin-top:8px;">👆 Nhấp để xem nghĩa</div>
+                </div>
+                <div class="yk-flashcard-back">
+                    <div class="yk-flashcard-meaning">ví dụ, mẫu, điển hình</div>
+                    <div class="yk-text-muted yk-text-sm">an example sentence here.</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:12px; justify-content:center; margin-top:20px;">
+            <button id="btn-not-known" class="yk-btn yk-btn-danger" @onclick="() => Next(false)">✗ Chưa thuộc</button>
+            <button id="btn-known" class="yk-btn yk-btn-primary" @onclick="() => Next(true)">✓ Đã thuộc</button>
+        </div>
+    </div>
+}
+
+@code {
+    private bool _sessionStarted = false;
+    private int _wordCount = 10;
+    private int _mode = 0;
+    private int _currentIndex = 0;
+    private bool _isFlipped = false;
+
+    private void StartSession() { _sessionStarted = true; _currentIndex = 0; _isFlipped = false; }
+    private void EndSession() { _sessionStarted = false; }
+    private void FlipCard() { _isFlipped = !_isFlipped; }
+    private void Next(bool correct)
+    {
+        _isFlipped = false;
+        if (_currentIndex < _wordCount - 1) _currentIndex++;
+        else EndSession();
+    }
+}

@@ -1,0 +1,138 @@
+@page "/words/create"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+@using YK.Application.Words.Commands
+@inject IMediator Mediator
+@inject NavigationManager Nav
+
+<PageTitle>Thêm từ mới — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Thêm từ vựng mới vào danh sách học của bạn." />
+</HeadContent>
+
+<div class="yk-page-title">➕ Thêm từ mới</div>
+<p class="yk-page-subtitle">Nhập từ vựng, nghĩa và ví dụ để bắt đầu học.</p>
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="yk-alert yk-alert-danger">@_errorMessage</div>
+}
+
+<div class="yk-card" style="max-width:700px;">
+    <EditForm id="create-word-form" Model="_model" OnValidSubmit="HandleSubmit">
+        <DataAnnotationsValidator />
+
+        <div class="yk-form-group">
+            <label class="yk-label" for="word-text">Từ vựng *</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <InputText id="word-text" class="yk-input" @bind-Value="_model.Text"
+                           @onfocusout="OnWordFocusOut" placeholder="Nhập từ vựng..." />
+                @if (_loadingPronunciation)
+                {
+                    <span style="color:var(--clr-text-muted); font-size:0.85rem; white-space:nowrap;">⏳ Đang tải...</span>
+                }
+            </div>
+            <ValidationMessage For="() => _model.Text" class="yk-text-sm" style="color:var(--clr-danger)" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr auto; gap:12px; align-items:end;" class="yk-form-group">
+            <div>
+                <label class="yk-label" for="ipa">IPA / Phiên âm</label>
+                <InputText id="ipa" class="yk-input" @bind-Value="_model.Ipa" placeholder="/ fəˈnɛtɪk /" />
+            </div>
+            <button type="button" id="btn-speak" class="yk-btn yk-btn-outline" @onclick="Speak"
+                    title="Phát âm" style="min-width:48px; justify-content:center;">
+                🔊
+            </button>
+        </div>
+
+        <div class="yk-form-group">
+            <label class="yk-label" for="note">Ghi chú</label>
+            <InputTextArea id="word-note" class="yk-textarea" @bind-Value="_model.Note" placeholder="Ghi chú thêm..." rows="2" />
+        </div>
+
+        <div class="yk-form-group">
+            <label class="yk-label">
+                <InputCheckbox id="is-known" @bind-Value="_model.IsMarkedKnown" />
+                &nbsp;Đã biết từ này (Đã thuộc)
+            </label>
+        </div>
+
+        <hr class="yk-divider" />
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="submit" id="btn-save-word" class="yk-btn yk-btn-primary" disabled="@_submitting">
+                @(_submitting ? "Đang lưu..." : "💾 Lưu từ")
+            </button>
+            <a href="/words" class="yk-btn yk-btn-outline">Hủy</a>
+        </div>
+    </EditForm>
+</div>
+
+@code {
+    private CreateWordModel _model = new();
+    private bool _submitting;
+    private bool _loadingPronunciation;
+    private string? _errorMessage;
+
+    // Temporary until language selection is implemented
+    private Guid _languageId = Guid.Empty;
+
+    private async Task OnWordFocusOut()
+    {
+        if (string.IsNullOrWhiteSpace(_model.Text)) return;
+        _loadingPronunciation = true;
+        try
+        {
+            var result = await Mediator.Send(new AutoFetchPronunciationCommand(_model.Text, "en"));
+            if (result.IsSuccess && result.Value is not null)
+            {
+                _model.Ipa ??= result.Value.Ipa;
+            }
+        }
+        finally { _loadingPronunciation = false; }
+    }
+
+    private async Task Speak()
+    {
+        // JS interop handled in a future sprint via pronunciation.js
+        await Task.CompletedTask;
+    }
+
+    private async Task HandleSubmit()
+    {
+        _submitting = true;
+        _errorMessage = null;
+        try
+        {
+            var cmd = new CreateWordCommand(
+                _languageId,
+                _model.Text,
+                CategoryId: null,
+                _model.Ipa,
+                _model.Note,
+                _model.IsMarkedKnown);
+
+            var result = await Mediator.Send(cmd);
+            if (result.IsSuccess)
+                Nav.NavigateTo("/words");
+            else
+                _errorMessage = result.Error.Message;
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally { _submitting = false; }
+    }
+
+    private class CreateWordModel
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Vui lòng nhập từ vựng.")]
+        public string Text { get; set; } = string.Empty;
+        public string? Ipa { get; set; }
+        public string? Note { get; set; }
+        public bool IsMarkedKnown { get; set; }
+    }
+}

@@ -1,0 +1,35 @@
+@page "/radicals"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Bộ thủ — YK LearnLang</PageTitle>
+<HeadContent>
+    <meta name="description" content="Học 214 bộ thủ chữ Hán và ôn tập nét vẽ." />
+</HeadContent>
+
+<div class="yk-page-title">🈶 Bộ thủ chữ Hán</div>
+<p class="yk-page-subtitle">214 bộ thủ Khang Hy — nhóm theo số nét.</p>
+
+<div class="yk-card" style="margin-bottom:20px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        @for (int i = 1; i <= 17; i++)
+        {
+            var strokes = i;
+            <button id="@($"filter-strokes-{strokes}")" class="yk-btn yk-btn-sm @(_selectedStrokes == strokes ? "yk-btn-primary" : "yk-btn-outline")"
+                    @onclick="() => _selectedStrokes = strokes">
+                @strokes nét
+            </button>
+        }
+    </div>
+</div>
+
+<div class="yk-card">
+    <div class="yk-flex-center" style="height:200px; color:var(--clr-text-muted);">
+        Chạy migration để tải 214 bộ thủ từ SeedData.
+    </div>
+</div>
+
+@code {
+    private int _selectedStrokes = 1;
+}
